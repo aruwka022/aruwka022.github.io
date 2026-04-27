@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Студия красоты LUMINA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #ffffff;
+      --bg:      #f9f7f5;
+      --accent:  #b07d62;
+      --accent2: #d4a882;
+      --dark:    #1a1410;
+      --mid:     #6b5c52;
+      --light:   #f0ebe4;
+      --border:  rgba(26,20,16,.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 64px;
+      background: rgba(255,255,255,.93);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--dark);
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 36px; align-items: center; }
+    .nav-links a {
+      font-size: .75rem; letter-spacing: .13em; text-transform: uppercase;
+      color: var(--mid); text-decoration: none; font-weight: 400; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--dark); }
+    .nav-book {
+      background: var(--accent); color: white !important;
+      padding: 10px 24px; border-radius: 100px;
+      transition: background .25s !important;
+    }
+    .nav-book:hover { background: var(--dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 64px 80px;
+      gap: 60px; position: relative; overflow: hidden;
+    }
+
+    /* soft gradient blob */
+    .hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(176,125,98,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -100px; left: -100px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,130,.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--light); border-radius: 100px;
+      padding: 7px 18px 7px 10px; margin-bottom: 32px;
+      animation: up .6s ease both;
+    }
+    .tag-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:.3} }
+    .tag-text { font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -.01em;
+      color: var(--dark); margin-bottom: 24px;
+      animation: up .7s .1s ease both;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-sub {
+      font-size: 1rem; color: var(--mid); line-height: 1.8;
+      max-width: 420px; margin-bottom: 44px;
+      animation: up .7s .2s ease both;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: up .7s .3s ease both; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 30px; border-radius: 100px;
+      font-family: 'Outfit', sans-serif; font-size: .78rem;
+      font-weight: 400; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer; transition: all .3s;
+    }
+    .btn-accent { background: var(--accent); color: white; }
+    .btn-accent:hover { background: var(--dark); }
+    .btn-ghost { background: transparent; color: var(--dark); border: 1.5px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* hero stats row */
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 52px; flex-wrap: wrap;
+      animation: up .7s .4s ease both;
+    }
+    .stat { border-left: 2px solid var(--accent); padding-left: 16px; }
+    .stat-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700; line-height: 1; color: var(--dark);
+    }
+    .stat-l { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); margin-top: 3px; }
+
+    /* hero right — photo collage */
+    .hero-right {
+      position: relative; z-index: 1;
+      animation: up .9s .15s ease both;
+      height: 560px;
+    }
+    .photo-main {
+      position: absolute; top: 0; left: 40px; right: 0; bottom: 60px;
+      border-radius: 24px; overflow: hidden;
+      background: linear-gradient(145deg, #f5ede4, #e8d5c0);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+    }
+    .photo-main::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(26,20,16,.3));
+    }
+    .photo-overlay {
+      position: absolute; bottom: 24px; left: 24px; right: 24px;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+      border-radius: 14px; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 1;
+    }
+    .po-left { }
+    .po-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); }
+    .po-title { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mid); margin-top: 2px; }
+    .po-rating { display: flex; align-items: center; gap: 6px; }
+    .stars { color: var(--accent); font-size: .9rem; }
+    .rating-n { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--dark); }
+
+    .photo-mini {
+      position: absolute; bottom: 0; left: 0; width: 140px; height: 140px;
+      border-radius: 18px; overflow: hidden; border: 4px solid white;
+      background: linear-gradient(135deg, #e8d8c8, #d4c0a8);
+      display: flex; align-items: center; justify-content: center; font-size: 3rem;
+    }
+
+    @keyframes up { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+
+    /* ── SERVICES ── */
+    .services { padding: 100px 64px; background: var(--bg); }
+
+    .sec-header { margin-bottom: 60px; }
+    .sec-label { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 700;
+      line-height: 1.1; color: var(--dark);
+    }
+    .sec-title em { font-style: italic; color: var(--accent); }
+
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .srv-card {
+      background: white; border-radius: 20px; padding: 36px 32px;
+      border: 1px solid var(--border); transition: transform .3s, box-shadow .3s;
+    }
+    .srv-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(26,20,16,.08); }
+
+    .srv-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: var(--light); display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 20px;
+    }
+    .srv-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .srv-card p { color: var(--mid); font-size: .85rem; line-height: 1.7; }
+
+    .srv-items { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .srv-item {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .83rem; padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .srv-item:last-child { border-bottom: none; }
+    .srv-item-name { color: var(--dark); }
+    .srv-item-price { color: var(--accent); font-weight: 500; font-size: .83rem; white-space: nowrap; }
+
+    /* ── HOW IT WORKS ── */
+    .how { padding: 100px 64px; background: var(--white); }
+    .how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 60px; }
+    .how-step { text-align: center; }
+    .how-num {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--light); border: 2px solid var(--accent2);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent);
+    }
+    .how-step h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .how-step p { font-size: .83rem; color: var(--mid); line-height: 1.7; }
+
+    /* ── MASTERS ── */
+    .masters { padding: 100px 64px; background: var(--bg); }
+    .masters-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+    .master-card {
+      background: white; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); transition: transform .3s, box-shadow .3s;
+    }
+    .master-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(26,20,16,.08); }
+    .master-photo {
+      height: 240px; display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative;
+    }
+    .mp1 { background: linear-gradient(145deg, #f5e8e0, #e8d0c0); }
+    .mp2 { background: linear-gradient(145deg, #e8f0e8, #d0e4d0); }
+    .mp3 { background: linear-gradient(145deg, #e8e8f5, #d0d0e8); }
+    .master-info { padding: 24px; }
+    .master-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
+    .master-spec { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .master-exp { font-size: .83rem; color: var(--mid); }
+
+    /* ── GALLERY ── */
+    .gallery { padding: 100px 64px; background: white; }
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 200px);
+      gap: 12px; margin-top: 60px;
+    }
+    .gal-item {
+      border-radius: 16px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; transition: transform .3s; cursor: pointer;
+    }
+    .gal-item:hover { transform: scale(1.02); }
+    .gal-item.big { grid-column: span 2; grid-row: span 2; font-size: 4rem; }
+    .g1 { background: linear-gradient(135deg,#f5e8e0,#e8d0b8); }
+    .g2 { background: linear-gradient(135deg,#e8f0e0,#d0e0c0); }
+    .g3 { background: linear-gradient(135deg,#f0e8f5,#e0d0e8); }
+    .g4 { background: linear-gradient(135deg,#f5f0e0,#e8dcc0); }
+    .g5 { background: linear-gradient(135deg,#e8f5f0,#c8e8e0); }
+
+    /* ── REVIEWS ── */
+    .reviews { padding: 100px 64px; background: var(--dark); color: white; }
+    .reviews .sec-title { color: white; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 60px; }
+    .review-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 32px; }
+    .review-stars { color: var(--accent2); font-size: 1rem; margin-bottom: 16px; }
+    .review-text { font-size: .9rem; color: rgba(255,255,255,.7); line-height: 1.8; margin-bottom: 20px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-ava {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .review-name { font-size: .85rem; font-weight: 500; color: white; }
+    .review-date { font-size: .72rem; color: rgba(255,255,255,.4); margin-top: 2px; }
+
+    /* ── BOOKING ── */
+    .booking { padding: 100px 64px; background: var(--bg); }
+    .booking-inner {
+      background: white; border-radius: 28px; padding: 64px;
+      border: 1px solid var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .booking h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,3.5vw,3rem); font-weight: 700; color: var(--dark); margin-bottom: 16px; }
+    .booking h2 em { font-style: italic; color: var(--accent); }
+    .booking p { color: var(--mid); font-size: .9rem; line-height: 1.8; margin-bottom: 32px; }
+    .booking-contacts { display: flex; flex-direction: column; gap: 16px; }
+    .bc-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px; background: var(--bg); border-radius: 14px;
+      text-decoration: none; transition: background .2s;
+    }
+    .bc-item:hover { background: var(--light); }
+    .bc-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .bc-text { }
+    .bc-label { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+    .bc-val { font-size: .92rem; color: var(--dark); font-weight: 500; margin-top: 2px; }
+
+    .booking-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-input {
+      width: 100%; padding: 14px 18px;
+      background: var(--bg); border: 1.5px solid var(--border);
+      border-radius: 12px; font-family: 'Outfit', sans-serif;
+      font-size: .88rem; color: var(--dark); outline: none;
+      transition: border-color .2s;
+    }
+    .form-input:focus { border-color: var(--accent); }
+    .form-input::placeholder { color: rgba(107,92,82,.5); }
+    .form-select { appearance: none; cursor: pointer; }
+    .form-submit {
+      width: 100%; padding: 16px;
+      background: var(--accent); color: white;
+      border: none; border-radius: 100px;
+      font-family: 'Outfit', sans-serif;
+      font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+      cursor: pointer; transition: background .3s; font-weight: 500;
+    }
+    .form-submit:hover { background: var(--dark); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.4);
+      padding: 40px 64px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;
+    }
+    .f-brand .f-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: white; margin-bottom: 10px; }
+    .f-brand .f-logo span { color: var(--accent); }
+    .f-brand p { font-size: .8rem; line-height: 1.7; }
+    .f-col h4 { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 16px; }
+    .f-col a { display: block; font-size: .82rem; color: rgba(255,255,255,.4); text-decoration: none; margin-bottom: 8px; transition: color .2s; }
+    .f-col a:hover { color: var(--accent2); }
+    .f-bottom {
+      background: var(--dark); border-top: 1px solid rgba(255,255,255,.08);
+      padding: 20px 64px; display: flex; justify-content: space-between;
+      font-size: .72rem; color: rgba(255,255,255,.25); letter-spacing: .05em;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      nav{padding:16px 24px;}
+      .nav-links a:not(.nav-book){display:none;}
+      .hero,.services,.how,.masters,.gallery,.reviews,.booking,.footer-inner{padding:80px 24px;}
+      footer{padding:60px 24px 40px; grid-template-columns:1fr;}
+      .f-bottom{padding:16px 24px; flex-direction:column; gap:8px;}
+      .hero{grid-template-columns:1fr;}
+      .hero-right{display:none;}
+      .srv-grid,.how-grid,.masters-grid,.reviews-grid{grid-template-columns:1fr;}
+      .booking-inner{grid-template-columns:1fr; padding:32px;}
+      .gal-grid{grid-template-columns:1fr 1fr; grid-template-rows:auto;}
+      .gal-item.big{grid-column:span 2; grid-row:span 1; height:200px;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">LUMIN<span>A</span></div>
+  <div class="nav-links">
+    <a href="#services">Услуги</a>
+    <a href="#masters">Мастера</a>
+    <a href="#gallery">Галерея</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#booking" class="nav-book">Записаться</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="tag-dot"></div>
+      <span class="tag-text">Студия красоты · Астана</span>
+    </div>
+
+    <h1>Твоя<br>красота —<br>наше <em>искусство</em></h1>
+
+    <p class="hero-sub">Профессиональный уход, стильные стрижки и безупречный макияж. Создаём образы, которые вдохновляют.</p>
+
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-accent">Записаться онлайн →</a>
+      <a href="#services" class="btn btn-ghost">Все услуги</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Лет опыта</div></div>
+      <div class="stat"><div class="stat-n">2 000+</div><div class="stat-l">Довольных клиентов</div></div>
+      <div class="stat"><div class="stat-n">4.9 ★</div><div class="stat-l">Рейтинг</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="photo-main">
+      💆‍♀️
+      <div class="photo-overlay">
+        <div class="po-left">
+          <div class="po-name">Студия LUMINA</div>
+          <div class="po-title">Красота · Уход · Стиль</div>
+        </div>
+        <div class="po-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-n">4.9</span>
+        </div>
+      </div>
+    </div>
+    <div class="photo-mini">✂️</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-header">
+    <div class="sec-label">Наши услуги</div>
+    <h2 class="sec-title">Всё для вашей <em>красоты</em></h2>
+  </div>
+
+  <div class="srv-grid">
+    <div class="srv-card">
+      <div class="srv-icon">✂️</div>
+      <h3>Волосы</h3>
+      <p>Стрижки, окрашивание и уход для любого типа волос</p>
+      <div class="srv-items">
+        <div class="srv-item"><span class="srv-item-name">Женская стрижка</span><span class="srv-item-price">от 8 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Окрашивание</span><span class="srv-item-price">от 18 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Кератин</span><span class="srv-item-price">от 25 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Укладка</span><span class="srv-item-price">от 5 000 ₸</span></div>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-icon">💅</div>
+      <h3>Ногти</h3>
+      <p>Маникюр, педикюр и дизайн ногтей от профессионалов</p>
+      <div class="srv-items">
+        <div class="srv-item"><span class="srv-item-name">Маникюр с покрытием</span><span class="srv-item-price">от 6 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Педикюр</span><span class="srv-item-price">от 8 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Наращивание</span><span class="srv-item-price">от 12 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Дизайн (1 ноготь)</span><span class="srv-item-price">от 500 ₸</span></div>
+      </div>
+    </div>
+
+    <div class="srv-card">
+      <div class="srv-icon">✨</div>
+      <h3>Лицо & Макияж</h3>
+      <p>Уходовые процедуры и профессиональный макияж</p>
+      <div class="srv-items">
+        <div class="srv-item"><span class="srv-item-name">Чистка лица</span><span class="srv-item-price">от 12 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Макияж дневной</span><span class="srv-item-price">от 8 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Макияж вечерний</span><span class="srv-item-price">от 14 000 ₸</span></div>
+        <div class="srv-item"><span class="srv-item-name">Брови & ресницы</span><span class="srv-item-price">от 4 000 ₸</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="sec-header">
+    <div class="sec-label">Как это работает</div>
+    <h2 class="sec-title">Запись за <em>4 шага</em></h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="how-num">1</div>
+      <h4>Выберите услугу</h4>
+      <p>Посмотрите наш прайс и выберите нужную процедуру</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">2</div>
+      <h4>Выберите мастера</h4>
+      <p>Познакомьтесь с нашей командой и выберите специалиста</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">3</div>
+      <h4>Запишитесь</h4>
+      <p>Заполните форму или напишите нам в WhatsApp</p>
+    </div>
+    <div class="how-step">
+      <div class="how-num">4</div>
+      <h4>Приходите</h4>
+      <p>Ждём вас в назначенное время. Кофе за счёт студии ☕</p>
+    </div>
+  </div>
+</section>
+
+<!-- MASTERS -->
+<section class="masters" id="masters">
+  <div class="sec-header">
+    <div class="sec-label">Наша команда</div>
+    <h2 class="sec-title">Мастера студии <em>LUMINA</em></h2>
+  </div>
+  <div class="masters-grid">
+    <div class="master-card">
+      <div class="master-photo mp1">👩‍🦱</div>
+      <div class="master-info">
+        <h3>Айгерим Сейткали</h3>
+        <div class="master-spec">Стилист-колорист</div>
+        <div class="master-exp">Опыт 7 лет · ★★★★★ 4.9</div>
+      </div>
+    </div>
+    <div class="master-card">
+      <div class="master-photo mp2">💅</div>
+      <div class="master-info">
+        <h3>Дана Ахметова</h3>
+        <div class="master-spec">Nail-мастер</div>
+        <div class="master-exp">Опыт 5 лет · ★★★★★ 5.0</div>
+      </div>
+    </div>
+    <div class="master-card">
+      <div class="master-photo mp3">✨</div>
+      <div class="master-info">
+        <h3>Жанна Иманова</h3>
+        <div class="master-spec">Визажист · Бровист</div>
+        <div class="master-exp">Опыт 6 лет · ★★★★★ 4.8</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="sec-header">
+    <div class="sec-label">Наши работы</div>
+    <h2 class="sec-title">Гале<em>рея</em></h2>
+  </div>
+  <div class="gal-grid">
+    <div class="gal-item big g1">💇‍♀️</div>
+    <div class="gal-item g2">💅</div>
+    <div class="gal-item g3">✨</div>
+    <div class="gal-item g4">💄</div>
+    <div class="gal-item g5">🌸</div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="sec-header">
+    <div class="sec-label">Отзывы</div>
+    <h2 class="sec-title">Что говорят <em>клиенты</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Очень довольна! Мастер внимательно выслушала и сделала именно то, что я хотела. Атмосфера в студии потрясающая."</p>
+      <div class="review-author">
+        <div class="review-ava">😊</div>
+        <div>
+          <div class="review-name">Алия К.</div>
+          <div class="review-date">2 недели назад</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Хожу сюда уже год. Маникюр держится дольше, чем в других местах. Мастер Дана — просто волшебница!"</p>
+      <div class="review-author">
+        <div class="review-ava">🌸</div>
+        <div>
+          <div class="review-name">Сабина М.</div>
+          <div class="review-date">1 месяц назад</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Записалась на вечерний макияж — результат превзошёл ожидания. Все на вечеринке спрашивали, кто делал."</p>
+      <div class="review-author">
+        <div class="review-ava">💫</div>
+        <div>
+          <div class="review-name">Малика Т.</div>
+          <div class="review-date">3 недели назад</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div>
+      <div class="sec-label">Онлайн запись</div>
+      <h2>Запишитесь<br>прямо <em>сейчас</em></h2>
+      <p>Оставьте заявку и мы свяжемся с вами в течение 15 минут для подтверждения времени.</p>
+      <div class="booking-contacts">
+        <a href="https://wa.me/77001234567" class="bc-item" target="_blank">
+          <div class="bc-icon">💬</div>
+          <div class="bc-text">
+            <div class="bc-label">WhatsApp</div>
+            <div class="bc-val">+7 700 123 45 67</div>
+          </div>
+        </a>
+        <a href="tel:+77001234567" class="bc-item">
+          <div class="bc-icon">📞</div>
+          <div class="bc-text">
+            <div class="bc-label">Телефон</div>
+            <div class="bc-val">+7 700 123 45 67</div>
+          </div>
+        </a>
+        <a href="#" class="bc-item">
+          <div class="bc-icon">📍</div>
+          <div class="bc-text">
+            <div class="bc-label">Адрес</div>
+            <div class="bc-val">ул. Кенесары 40, Астана</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <form class="booking-form" id="bookingForm" onsubmit="sendBooking(event)">
+      <div class="form-row">
+        <input class="form-input" type="text" id="bf-name" placeholder="Ваше имя" required/>
+        <input class="form-input" type="tel" id="bf-phone" placeholder="Номер телефона" required/>
+      </div>
+      <select class="form-input form-select" id="bf-service" required>
+        <option value="" disabled selected>Выберите услугу</option>
+        <option>Стрижка</option>
+        <option>Окрашивание</option>
+        <option>Маникюр</option>
+        <option>Педикюр</option>
+        <option>Макияж</option>
+        <option>Чистка лица</option>
+      </select>
+      <select class="form-input form-select" id="bf-master" required>
+        <option value="" disabled selected>Выберите мастера</option>
+        <option>Айгерим — Стилист-колорист</option>
+        <option>Дана — Nail-мастер</option>
+        <option>Жанна — Визажист</option>
+      </select>
+      <input class="form-input" type="date" id="bf-date" required/>
+      <button class="form-submit" type="submit" id="bf-submit">Записаться →</button>
+      <div id="bf-status" style="text-align:center;font-size:.85rem;color:var(--mid);min-height:18px;"></div>
+    </form>
+
+    <script>
+      // ============================================
+      // НАСТРОЙКА TELEGRAM (заменить эти 2 значения)
+      // ============================================
+      // 1. Создай бота: напиши @BotFather в Telegram → /newbot → получи TOKEN
+      // 2. Узнай свой CHAT_ID: напиши @userinfobot или @getmyid_bot
+      // 3. Напиши своему новому боту /start (иначе он не сможет писать тебе)
+
+      const TG_BOT_TOKEN = 'СЮДА_ТОКЕН_БОТА';
+      const TG_CHAT_ID   = 'СЮДА_ID_МЕНЕДЖЕРА';
+
+      async function sendBooking(e) {
+        e.preventDefault();
+        const status = document.getElementById('bf-status');
+        const btn    = document.getElementById('bf-submit');
+
+        const name    = document.getElementById('bf-name').value;
+        const phone   = document.getElementById('bf-phone').value;
+        const service = document.getElementById('bf-service').value;
+        const master  = document.getElementById('bf-master').value;
+        const date    = document.getElementById('bf-date').value;
+
+        const text =
+          '🌸 НОВАЯ ЗАПИСЬ — LUMINA\n\n' +
+          '👤 Имя: ' + name + '\n' +
+          '📞 Телефон: ' + phone + '\n' +
+          '💅 Услуга: ' + service + '\n' +
+          '👩 Мастер: ' + master + '\n' +
+          '📅 Дата: ' + date;
+
+        btn.disabled = true;
+        btn.textContent = 'Отправляем...';
+        status.textContent = '';
+
+        try {
+          const r = await fetch(
+            'https://api.telegram.org/bot' + TG_BOT_TOKEN + '/sendMessage',
+            {
+              method: 'POST',
+              headers: {'Content-Type': 'application/json'},
+              body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text })
+            }
+          );
+          if (r.ok) {
+            status.style.color = '#5a8a5a';
+            status.textContent = '✓ Заявка отправлена! Перезвоним в течение 15 минут.';
+            document.getElementById('bookingForm').reset();
+          } else {
+            throw new Error('fail');
+          }
+        } catch (err) {
+          status.style.color = '#c44';
+          status.textContent = '❌ Ошибка отправки. Напишите в WhatsApp.';
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Записаться →';
+        }
+      }
+    </script>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <div class="f-logo">LUMIN<span>A</span></div>
+    <p>Студия красоты в Астане. Создаём образы, которые вдохновляют.</p>
+  </div>
+  <div class="f-col">
+    <h4>Услуги</h4>
+    <a href="#">Волосы</a>
+    <a href="#">Ногти</a>
+    <a href="#">Макияж</a>
+    <a href="#">Уход за лицом</a>
+  </div>
+  <div class="f-col">
+    <h4>Контакты</h4>
+    <a href="#">+7 700 123 45 67</a>
+    <a href="#">ул. Кенесары 40</a>
+    <a href="#">Пн–Сб: 9:00–20:00</a>
+  </div>
+</footer>
+<div class="f-bottom">
+  <span>© 2026 Студия красоты LUMINA</span>
+  <span>Сделано с ♥</span>
+</div>
+
+</body>
+</html>
